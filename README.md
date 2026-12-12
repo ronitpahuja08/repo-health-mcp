@@ -2,6 +2,22 @@
 
 # Repo Health MCP
 
+## Start here
+
+**Question:** What evidence helps someone decide whether a GitHub repository is maintained and approachable for a new contributor?
+
+This server returns maintenance signals with explanations through MCP, rather than asking a reader to trust a single unexplained number.
+
+| Explore | Where to go |
+|---|---|
+| Build the server | [Installation](#installation) |
+| Connect a client | [MCP client configuration](#mcp-client-configuration) |
+| Reproduce a tool call | [MCP Inspector demo](#mcp-inspector-demo) |
+| Understand scoring code | [Analysis modules](src/analysis/) |
+| Run checks | [Development](#development) and [tests](tests/) |
+
+**Interpretation:** a health score reflects the selected signals and weights, not an objective guarantee of quality, security or future maintenance. API permissions, rate limits and cached responses affect available evidence.
+
 Repo Health MCP is a read-only Model Context Protocol server that helps an MCP client inspect a GitHub repository, explain its maintenance health, and assess how approachable it is for new contributors.
 
 Instead of returning an unexplained score, the server exposes the evidence behind its assessment: recent activity, releases, issue maintenance, contributor participation, documentation, licensing, and community files.
