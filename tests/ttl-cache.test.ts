@@ -34,6 +34,16 @@ describe("TtlCache", () => {
     expect(cache.size).toBe(0);
   });
 
+  it("removes expired entries when new values are inserted", () => {
+    let now = 0;
+    const cache = new TtlCache<string, number>({ ttlMs: 10, now: () => now });
+    cache.set("old", 1);
+    now = 10;
+    cache.set("new", 2);
+    expect(cache.delete("old")).toBe(false);
+    expect(cache.get("new")).toBe(2);
+  });
+
   it("rejects invalid TTL values", () => {
     expect(() => new TtlCache({ ttlMs: 0 })).toThrow(RangeError);
     expect(() => new TtlCache({ ttlMs: Number.NaN })).toThrow(

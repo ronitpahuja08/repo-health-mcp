@@ -43,6 +43,7 @@ export class TtlCache<Key, Value> {
   }
 
   set(key: Key, value: Value): this {
+    this.#removeExpired();
     this.#entries.set(key, {
       value,
       expiresAt: this.#now() + this.#ttlMs,
